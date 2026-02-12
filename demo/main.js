@@ -11,6 +11,10 @@ function createSource(filepath) {
     return snd;
 }
 
-createSource("encrypted/baby-0.wav").play();
-createSource("encrypted/baby-1.wav").play(); // Now both will play at the same time
-createSource("encrypted/baby-2.wav").play();
+function playSelectedSound() {
+    let path = document.getElementById('sound-select').value;
+    let a = createSource(`encrypted/${path}-0.wav`)
+    let b = createSource(`encrypted/${path}-1.wav`)// Now both will play at the same time
+    a.play();
+    b.play();
+}
